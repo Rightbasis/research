@@ -17,8 +17,8 @@ from pathlib import Path
 import pytest
 
 from helpers import git
-from twinmont.bars import Bars
-from twinmont.ledger import COLUMNS, render
+from rightbasis.bars import Bars
+from rightbasis.ledger import COLUMNS, render
 
 REPO = Path(__file__).resolve().parents[1]
 CARD, BAR, OPEN, REBUILD, RUN, REPORT = (
@@ -111,7 +111,7 @@ class Person:
             person.follow(MERGE, 2)
 
     def check(self):
-        done = command(self.folder, ["python", "-m", "twinmont.ledger", self.check_command])
+        done = command(self.folder, ["python", "-m", "rightbasis.ledger", self.check_command])
         clean = {"check": "The ledger is clean.\n", "check-closed": "The closed studies are in order.\n"}
         assert (done.returncode, done.stdout) == (0, clean[self.check_command]), done.stdout + done.stderr
 
@@ -338,7 +338,7 @@ def test_a_closed_study_that_is_published(tmp_path):
     closed = {'Bars(Path("."))': 'Bars(Path("."), folder="closed/bars", ledger_repo=Path("../research"))',
               "studies/idea-one": "closed/studies/idea-one", "ideas/idea-one": "closed/ideas/idea-one",
               "git add bars": "git add closed/bars", "idea-one": "idea-two",
-              "twinmont.ledger check": "twinmont.ledger check-closed"}
+              "rightbasis.ledger check": "rightbasis.ledger check-closed"}
     ana_private, ben_private = make_pair(tmp_path, private, "research-private", changes=closed,
                                          check="check-closed")
     top = ana_private.folder / "closed"

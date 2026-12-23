@@ -44,7 +44,7 @@ jobs:
       # The ledger needs only the standard library, so nothing is installed.
       # After a push, main already is what is being checked, so compare with main as it was before.
       # Otherwise BEFORE is empty, which means origin/main.
-      - run: python -m twinmont.ledger check --main "$BEFORE"
+      - run: python -m rightbasis.ledger check --main "$BEFORE"
         env:
           PYTHONPATH: lib
           BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}

@@ -1,14 +1,14 @@
 """The rules of the ledger: every way in which a row, its study or the page can be wrong.
 
-check() and check_closed() are used through twinmont.ledger, which describes the ledger itself.
+check() and check_closed() are used through rightbasis.ledger, which describes the ledger itself.
 """
 
 from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
-from twinmont.bars import HELD_BACK_GRADE, LEDGER_FILE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REQUEST
-from twinmont.ledger_files import (
+from rightbasis.bars import HELD_BACK_GRADE, LEDGER_FILE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REQUEST
+from rightbasis.ledger_files import (
     CLOSED_BARS, CLOSED_STUDIES, COLUMNS, FINAL, FROM_BAR, PAGE_FILE, REGISTERED, _Study, _asks_again, _bars_at_head,
     _closed_title, _held_back_days, _held_back_grades, _is_count, _is_date, _is_file_at_head, _is_fingerprint, _label,
     _ledger_on_main, _one_line, _open_grades, _page, _parse, _second_request_day, _study_at_head, _today)

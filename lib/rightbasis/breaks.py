@@ -24,7 +24,7 @@ at least one break anywhere. Sharpe ratios are annualised.
        0.95        0.79           13%         280
        0.79        0.79 (none)    10%   <- false-positive rate
 
-`python -m twinmont.breaks` reproduces this table.
+`python -m rightbasis.breaks` reproduces this table.
 
 So "no breaks detected" means "no LARGE break detected", never "the edge is stable". A fall
 from a Sharpe of 2.5 to zero was found in every run, a halving (1.27 to 0.63) in about one run

@@ -1,4 +1,4 @@
-"""Tests for twinmont.stats_lib. Offline and seeded.
+"""Tests for rightbasis.stats_lib. Offline and seeded.
 
 arch's comparison procedures are written on LOSSES (lower is better) while everything here
 is a RETURN (higher is better), and stats_lib flips the sign inside. Get that backwards and
@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from twinmont import stats_lib as sl
+from rightbasis import stats_lib as sl
 
 N = 2520  # about ten years of business days
 IDX = pd.date_range("2016-01-01", periods=N, freq="B")

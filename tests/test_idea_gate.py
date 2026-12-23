@@ -1,11 +1,11 @@
-"""Tests for twinmont.idea_gate. Hand-computed figures, no files and no network."""
+"""Tests for rightbasis.idea_gate. Hand-computed figures, no files and no network."""
 
 import math
 from statistics import NormalDist
 
 import pytest
 
-from twinmont import idea_gate as ig
+from rightbasis import idea_gate as ig
 
 # "measured" keeps the whole effect (shrink 1.0), so the hand figures need no discount.
 BASE = dict(effect_bps=30, cost_bps=10, trades_per_year=100, notional_usd=1000,

@@ -10,8 +10,8 @@ shows only that bar's fingerprint, until publish() names the study and its bar m
     add(root, closed_fingerprint="...")
     set_result(root, 1, "failed", "edge 0.02, needed 0.25", "studies/idea-one/README.md")
 
-    python -m twinmont.ledger check
-    python -m twinmont.ledger check-closed           # in the private research repo
+    python -m rightbasis.ledger check
+    python -m rightbasis.ledger check-closed           # in the private research repo
 
 A finished open row says what came out, or why the study was dropped, and names its report. The
 study's records in studies/<name>/ and its held-back/<name> tags must bear the row out: passed needs
@@ -35,9 +35,9 @@ import io
 import sys
 from pathlib import Path
 
-from twinmont.bars import LEDGER_FILE, LEDGER_MAIN, MAIN_REF, Bars, GitError
-from twinmont.ledger_checks import SALTED, _result_problems, check, check_closed
-from twinmont.ledger_files import (
+from rightbasis.bars import LEDGER_FILE, LEDGER_MAIN, MAIN_REF, Bars, GitError
+from rightbasis.ledger_checks import SALTED, _result_problems, check, check_closed
+from rightbasis.ledger_files import (
     COLUMNS, FINAL, FROM_BAR, PAGE_FILE, REGISTERED, _bar_at_head, _bars_at_head, _closed_title,
     _held_back_days, _is_count, _is_fingerprint, _ledger_on_main, _one_line, _page, _parse, _study_at_head, _today)
 
@@ -179,7 +179,7 @@ def _find(rows: list[dict[str, str]], id: int) -> dict[str, str]:
 # --------------------------------------------------------------------------
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m twinmont.ledger", description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(prog="python -m rightbasis.ledger", description=__doc__.split("\n\n")[0])
     commands = parser.add_subparsers(dest="command", required=True)
     command = commands.add_parser("check", help=f"compare the ledger in this folder with {LEDGER_MAIN} and with bars/")
     command.add_argument("--main", default=MAIN_REF, metavar="COMMIT",

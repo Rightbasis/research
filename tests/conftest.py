@@ -3,7 +3,7 @@
 import pytest
 from helpers import build_repo, copy_repo, git
 
-from twinmont.bars import _repo_variables
+from rightbasis.bars import _repo_variables
 
 
 @pytest.fixture(scope="session", autouse=True)

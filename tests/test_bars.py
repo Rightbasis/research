@@ -1,4 +1,4 @@
-"""Tests for twinmont.bars. Temporary repos with a bare folder as the remote; no network."""
+"""Tests for rightbasis.bars. Temporary repos with a bare folder as the remote; no network."""
 
 import hashlib
 import json
@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 from helpers import GOOD, clone, commit, git, make_ready, merge, register, write_ledger
 
-from twinmont.bars import Bars, GitError, NotFrozen, NotInLedger, run_git
+from rightbasis.bars import Bars, GitError, NotFrozen, NotInLedger, run_git
 
 
 def lower_the_bar(path):

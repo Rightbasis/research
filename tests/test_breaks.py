@@ -1,4 +1,4 @@
-"""Tests for twinmont.breaks. Offline and seeded.
+"""Tests for rightbasis.breaks. Offline and seeded.
 
 A detected break only means something if the date was not chosen by the analyst, so the
 first tests ask detection to find a planted break without being told where it is, and not
@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from twinmont import breaks as bk
+from rightbasis import breaks as bk
 
 N = 2520
 IDX = pd.date_range("2016-01-01", periods=N, freq="B")

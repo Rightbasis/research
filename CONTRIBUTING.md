@@ -8,8 +8,8 @@ who wants to know exactly how a result was reached. If you found a mistake, plea
 1. **Idea card.** One page: the claim, why it should exist, who is on the losing side, how much money it
    can hold, what is already published.
 2. **Price it.** Compare the expected effect with trading cost, and check that there is enough data to
-   ever tell (the `price` command of [`idea_gate.py`](lib/twinmont/idea_gate.py)). Most ideas should die here.
-3. **Pass bar.** Written before the test ([`bars.py`](lib/twinmont/bars.py)). It is frozen when the other
+   ever tell (the `price` command of [`idea_gate.py`](lib/rightbasis/idea_gate.py)). Most ideas should die here.
+3. **Pass bar.** Written before the test ([`bars.py`](lib/rightbasis/bars.py)). It is frozen when the other
    person approves it and it reaches the main branch; the test runs only after that.
 4. **Test** on data up to 2022-12-31.
 5. **Rebuild.** The other person reproduces the numbers with their own code.
@@ -27,7 +27,7 @@ Charlie already tested also carries his earlier tries. The [README](README.md#ea
 
 In a pass bar, `trials` is the number of variants this project tries, abandoned ones included.
 `prior_trials` is the number tried earlier on the same family. Any correction for many tries uses the sum.
-Three functions in [`stats_lib.py`](lib/twinmont/stats_lib.py) help:
+Three functions in [`stats_lib.py`](lib/rightbasis/stats_lib.py) help:
 
 - `spa_test` tells whether the best of several variants beats a benchmark. Give it every variant.
 - `deflated_sharpe` corrects the Sharpe ratio of the variant you picked. Give it `trials` plus `prior_trials`, and the
@@ -51,7 +51,7 @@ The other person re-collects a sample without seeing the first version, and the 
 Work from the top folder of your copy of the repo. You need git and Python 3.11 to 3.13. Install the tools once:
 
 ```bash
-git clone https://github.com/Twinmont/research
+git clone https://github.com/Rightbasis/research
 cd research
 python3 -m venv .venv
 source .venv/bin/activate
@@ -77,7 +77,7 @@ Do the work and commit it as the step says. Then check the ledger and send the b
 
 ```bash
 git fetch --tags origin
-python -m twinmont.ledger check
+python -m rightbasis.ledger check
 git push -u origin HEAD
 ```
 
@@ -108,7 +108,7 @@ A row added again gets a new id. The branch and commits of a closed row are name
 row close the old pull request and start again on a new branch.
 
 Read with special care any change to `bars.py`, `split.py`, `ledger.py`, `ledger_checks.py` or
-`ledger_files.py` in `lib/twinmont/`, or to `.github/workflows/tests.yml`. These files enforce the rules, and
+`ledger_files.py` in `lib/rightbasis/`, or to `.github/workflows/tests.yml`. These files enforce the rules, and
 a pull request that changes them is checked by its own version of them.
 
 ### 1. Idea card
@@ -129,7 +129,7 @@ Open the pull request and have it merged.
 This example uses made-up numbers:
 
 ```bash
-python -m twinmont.idea_gate price --effect-bps 40 --effect-basis published --cost-bps 10 --trades-per-year 250 --notional-usd 10000 --sd-bps 150 --n-test 2500
+python -m rightbasis.idea_gate price --effect-bps 40 --effect-basis published --cost-bps 10 --trades-per-year 250 --notional-usd 10000 --sd-bps 150 --n-test 2500
 ```
 
 The effect, cost and spread of results are per trade, in basis points (hundredths of a percent). The
@@ -159,7 +159,7 @@ Write the bar. The criteria for the held-back years are separate, because those 
 
 ```python
 from pathlib import Path
-from twinmont.bars import Bars
+from rightbasis.bars import Bars
 
 Bars(Path(".")).register(
     "idea-one",
@@ -184,7 +184,7 @@ Add its row to the ledger:
 
 ```python
 from pathlib import Path
-from twinmont.ledger import add
+from rightbasis.ledger import add
 
 print(add(Path("."), bar="idea-one", title="More up days than down days"))
 ```
@@ -231,8 +231,8 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from twinmont.bars import Bars
-from twinmont.split import HeldBack
+from rightbasis.bars import Bars
+from rightbasis.split import HeldBack
 from study import fetch, results
 
 held = HeldBack(Bars(Path(".")))
@@ -292,8 +292,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from twinmont.bars import Bars
-from twinmont.split import HeldBack
+from rightbasis.bars import Bars
+from rightbasis.split import HeldBack
 
 
 def fetch(first, last):
@@ -326,8 +326,8 @@ run, except in a second request after a crash.
 ```python
 from datetime import date
 from pathlib import Path
-from twinmont.bars import Bars
-from twinmont.split import HeldBack
+from rightbasis.bars import Bars
+from rightbasis.split import HeldBack
 
 HeldBack(Bars(Path("."))).request("idea-one", "ana", end=date(2025, 12, 31))
 ```
@@ -377,7 +377,7 @@ Then give the row its result, with the id from step 3:
 
 ```python
 from pathlib import Path
-from twinmont.ledger import set_result
+from rightbasis.ledger import set_result
 
 set_result(Path("."), 1, "passed", result="up_days 0.86, needed above 0.5", report="studies/idea-one/README.md")
 ```
@@ -435,8 +435,8 @@ Three things differ there:
 
 - `closed/` comes before `bars`, `studies` and `ideas` in every path.
 - `Bars(Path("."))` becomes `Bars(Path("."), folder="closed/bars", ledger_repo=Path("../research"))`.
-- There is no ledger, so leave out `add` and `set_result`. Instead of `python -m twinmont.ledger check`, run
-  `python -m twinmont.ledger check-closed` from `research-private`. It reads the public ledger from `../research`,
+- There is no ledger, so leave out `add` and `set_result`. Instead of `python -m rightbasis.ledger check`, run
+  `python -m rightbasis.ledger check-closed` from `research-private`. It reads the public ledger from `../research`,
   so run `git fetch` there first. It checks the deadline in step 7, that each closed row still has its bar, and
   that a final status and number of tries fit the grades and the bar.
 
@@ -445,7 +445,7 @@ nobody can guess its contents and check the guess against the fingerprint.
 
 ```python
 from pathlib import Path
-from twinmont.bars import Bars
+from rightbasis.bars import Bars
 
 bars = Bars(Path("."), folder="closed/bars", ledger_repo=Path("../research"))
 print(bars.fingerprint("idea-two"))
@@ -455,7 +455,7 @@ Then add its row in the public repo. The study cannot be tested before this row 
 
 ```python
 from pathlib import Path
-from twinmont.ledger import add
+from rightbasis.ledger import add
 
 print(add(Path("."), closed_fingerprint="FINGERPRINT"))
 ```
@@ -474,7 +474,7 @@ Commit it as above. Once it is merged, run `check-closed` again.
 
 ```python
 from pathlib import Path
-from twinmont.ledger import set_result
+from rightbasis.ledger import set_result
 
 set_result(Path("."), 1, "passed", trials=3)
 ```
@@ -501,7 +501,7 @@ git commit -m "publish: idea-two"
 
 ```python
 from pathlib import Path
-from twinmont.ledger import publish
+from rightbasis.ledger import publish
 
 publish(Path("."), 1, bar="idea-two", title="More up days than down days",
         result="up_days 0.86, needed above 0.5", report="studies/idea-two/README.md")

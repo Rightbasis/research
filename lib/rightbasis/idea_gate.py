@@ -8,7 +8,7 @@ in an hour instead. Four verdicts keep "this data cannot tell" apart from "this 
 The power bar is 0.80 because an effect that sits exactly on the significance line passes its
 test only half the time.
 
-    python -m twinmont.idea_gate price --effect-bps ...
+    python -m rightbasis.idea_gate price --effect-bps ...
 
 Exit codes
   0   CLEARS
@@ -228,7 +228,7 @@ class _Parser(argparse.ArgumentParser):
 
 def build_parser() -> argparse.ArgumentParser:
     """The command line of the `price` command. A usage mistake exits with 64, because 2 means DECLINE."""
-    p = _Parser(prog="python -m twinmont.idea_gate", description=__doc__.split("\n\n")[0])
+    p = _Parser(prog="python -m rightbasis.idea_gate", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True, parser_class=_Parser)
 
     q = sub.add_parser("price", help="price effect, dollars and test power before running a test")

@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/twinmont-logo-on-dark.svg">
-    <img src="brand/twinmont-logo.svg" alt="Twinmont" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="brand/rightbasis-logo-on-dark.svg">
+    <img src="brand/rightbasis-logo.svg" alt="Rightbasis" width="420">
   </picture>
 </p>
 
-# Twinmont research
+# Rightbasis research
 
-Twinmont is two people testing trading ideas on market data. We write down what counts as success
+Rightbasis is two people testing trading ideas on market data. We write down what counts as success
 before each test and check each other's numbers. The report of an open study is published whether the idea
 passed or failed. Some studies are closed, and [Closed studies](#closed-studies) says what is shown of those.
 
@@ -62,7 +62,7 @@ on cannot be used.
 | [`bars/`](bars/) | The pass bars, one file each; empty until the first study |
 | [`studies/`](studies/) | One folder per study: code, results and report |
 | [`ideas/`](ideas/) | One-page idea cards |
-| [`lib/twinmont/`](lib/twinmont/) | The code that prices ideas, checks bars, guards the held-back years and keeps the ledger, and a small statistics library |
+| [`lib/rightbasis/`](lib/rightbasis/) | The code that prices ideas, checks bars, guards the held-back years and keeps the ledger, and a small statistics library |
 
 ## Closed studies
 
@@ -85,7 +85,7 @@ study the group has promised.
 You need git and Python 3.11 to 3.13. The tests take a few minutes.
 
 ```bash
-git clone https://github.com/Twinmont/research
+git clone https://github.com/Rightbasis/research
 cd research
 python3 -m venv .venv
 source .venv/bin/activate
@@ -99,7 +99,7 @@ To check that a pass bar is the one in the ledger, print its fingerprint, with t
 (without `.json`) in place of `NAME`, and compare it with the study's row:
 
 ```bash
-python -c "from pathlib import Path; from twinmont.bars import Bars; print(Bars(Path('.')).fingerprint('NAME'))"
+python -c "from pathlib import Path; from rightbasis.bars import Bars; print(Bars(Path('.')).fingerprint('NAME'))"
 ```
 
 The study's own README says how to run its code. If you get a different number, please open an issue.

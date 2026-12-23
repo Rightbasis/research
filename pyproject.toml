@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "twinmont"
+name = "rightbasis"
 dynamic = ["version"]
 description = "Research tools: pre-set pass bars, held-back years and a ledger."
 license = "MIT"
@@ -18,7 +18,7 @@ test = ["pytest", "pytest-xdist"]
 where = ["lib"]
 
 [tool.setuptools.dynamic]
-version = { attr = "twinmont.__version__" }
+version = { attr = "rightbasis.__version__" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -12,7 +12,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import NamedTuple
 
-from twinmont.bars import (HELD_BACK_GRADE, LEDGER_FILE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REQUEST, TAG_FOLDER, Bars,
+from rightbasis.bars import (HELD_BACK_GRADE, LEDGER_FILE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REQUEST, TAG_FOLDER, Bars,
                             GitError, _check_bar, _read_at, _ref_exists, run_git, run_tags)
 
 COLUMNS = ("id", "date", "title", "visibility", "horizon", "owner", "trials", "prior_trials", "basis",

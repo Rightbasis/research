@@ -1,4 +1,4 @@
-"""Tests for twinmont.ledger. Temporary repos with a bare folder as the remote; no network."""
+"""Tests for rightbasis.ledger. Temporary repos with a bare folder as the remote; no network."""
 
 import csv
 import io
@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from helpers import commit, copy_repo, git, merge, register
 
-from twinmont import ledger
-from twinmont.bars import Bars
+from rightbasis import ledger
+from rightbasis.bars import Bars
 
 DAY = date(2026, 1, 5)
 FINGERPRINT = "ab" * 32

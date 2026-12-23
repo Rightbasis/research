@@ -1,4 +1,4 @@
-"""Tests for twinmont.split. Temporary repos with a bare folder as the remote; no network."""
+"""Tests for rightbasis.split. Temporary repos with a bare folder as the remote; no network."""
 
 import json
 import shutil
@@ -8,9 +8,9 @@ import pandas as pd
 import pytest
 from helpers import GOOD, clone, commit, copy_repo, git, make_ready, merge, register
 
-from twinmont import split
-from twinmont.bars import Bars, GitError, NotFrozen, NotInLedger
-from twinmont.split import SEAL, HeldBack, HeldBackRefused
+from rightbasis import split
+from rightbasis.bars import Bars, GitError, NotFrozen, NotInLedger
+from rightbasis.split import SEAL, HeldBack, HeldBackRefused
 
 STUDY = "studies/idea-one"
 TAG = "held-back/idea-one"

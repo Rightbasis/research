@@ -45,7 +45,7 @@ from typing import Callable
 
 import pandas as pd
 
-from twinmont.bars import (HELD_BACK_GRADE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REBUILD, REMOTE, REQUEST, Bars,
+from rightbasis.bars import (HELD_BACK_GRADE, LEDGER_MAIN, MAIN_REF, OPEN_GRADE, REBUILD, REMOTE, REQUEST, Bars,
                             GitError, _blob_id, _finite, _read_at, _ref_exists, run_git, run_tags)
 
 SEAL = date(2022, 12, 31)                          # the last open day
