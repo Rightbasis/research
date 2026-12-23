@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Weekly on main, so an overdue result or a broken dependency shows while nobody is pushing. GitHub
+  # stops this after 60 days without activity in the repo, and tells only the person who last changed the
+  # cron line.
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+# A pull request that changes ledger.py, ledger_checks.py, ledger_files.py, bars.py, split.py or this
+# file is judged by its own version of them, so whoever reviews it reads those six with care.
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest -q -n auto
+
+  ledger:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history and every tag: the check looks back at main and at the held-back tags.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: git fetch --tags origin +refs/heads/main:refs/remotes/origin/main
+      # The ledger needs only the standard library, so nothing is installed.
+      # After a push, main already is what is being checked, so compare with main as it was before.
+      # Otherwise BEFORE is empty, which means origin/main.
+      - run: python -m twinmont.ledger check --main "$BEFORE"
+        env:
+          PYTHONPATH: lib
+          BEFORE: ${{ github.event_name == 'push' && github.event.before || '' }}
+
+  # Branch protection needs one name that does not change when the matrix does. A job that was
+  # skipped or cancelled does not count as a success.
+  pytest:
+    needs: [tests, ledger]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.tests.result }}" = "success"
+      - run: test "${{ needs.ledger.result }}" = "success"

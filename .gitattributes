@@ -1,0 +1,6 @@
+# Fingerprints depend on exact bytes, so line endings must match on every machine.
+# auto leaves images, spreadsheets and other binary files alone.
+* text=auto eol=lf
+*.json text
+*.csv text
+*.md text

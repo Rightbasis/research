@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twinmont"
+dynamic = ["version"]
+description = "Research tools: pre-set pass bars, held-back years and a ledger."
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scipy", "arch>=9", "ruptures", "statsmodels"]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist"]
+
+[tool.setuptools.packages.find]
+where = ["lib"]
+
+[tool.setuptools.dynamic]
+version = { attr = "twinmont.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
