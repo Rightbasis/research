@@ -14,7 +14,7 @@ passed or failed. Some studies are closed, and [Closed studies](#closed-studies)
 **The group is new and the [ledger](LEDGER.md) is still empty: no study has been registered yet.**
 What is here so far is the rules and the code that applies them.
 
-Nothing here is investment advice.
+Nothing here is investment advice. The two of us may trade these ideas with our own money.
 
 ## How we try not to fool ourselves
 
