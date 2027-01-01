@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/rightbasis-logo-on-dark.svg">
-    <img src="brand/rightbasis-logo.svg" alt="Rightbasis" width="420">
+    <img src="brand/rightbasis-logo.svg" alt="Rightbasis" width="320">
   </picture>
 </p>
 
@@ -14,6 +14,12 @@ passed or failed. Some studies are closed, and [Closed studies](#closed-studies)
 **The group is new and the [ledger](LEDGER.md) is still empty: no study has been registered yet.**
 What is here so far is the rules and the code that applies them.
 
+Since 2027-01-01 GitHub enforces on the main branch that a change comes only through a pull request, with
+passing tests and an approval from the person who did not open it. That holds for both of us, and [the rule is public](https://github.com/Rightbasis/research/rules).
+An owner of the organization can switch the rule off, so the pull requests in this repo's history remain the
+evidence.
+
+Rightbasis is a research project. It is not a fund, manages nobody else's money and sells nothing.
 Nothing here is investment advice. The two of us may trade these ideas with our own money.
 
 ## How we try not to fool ourselves
@@ -41,6 +47,14 @@ These rules are meant to make that visible:
 - **Failures of open studies are published** in the same way as passes. The rule for closed ones is
   [below](#closed-studies).
 
+## What the rules cannot prove
+
+Prices from 2023 on are public, so no code can show that nobody looked
+at them early. The prices of the earlier years are public too, so a test could have been run before its pass
+bar was written. A run that is not saved leaves no mark, and the number of variants is what the person who did
+the study says it is. The code controls what a study is given and records when the held-back years were used.
+The rest depends on us following the rules, with the history of this repo as the evidence.
+
 ## How a study works
 
 1. Write the idea on one page.
@@ -53,32 +67,6 @@ These rules are meant to make that visible:
 
 [CONTRIBUTING.md](CONTRIBUTING.md) has the full rules, including what happens when the years from 2023
 on cannot be used.
-
-## Where things are
-
-| Place | What it holds |
-|---|---|
-| [`LEDGER.md`](LEDGER.md) | Every study and its status, made from [`ledger.csv`](ledger.csv) |
-| [`bars/`](bars/) | The pass bars, one file each; empty until the first study |
-| [`studies/`](studies/) | One folder per study: code, results and report |
-| [`ideas/`](ideas/) | One-page idea cards |
-| [`lib/rightbasis/`](lib/rightbasis/) | The code that prices ideas, checks bars, guards the held-back years and keeps the ledger, and a small statistics library |
-
-## Closed studies
-
-Some studies are closed, which means their content is not published. A study stays closed only
-if a written search did not find the idea published, and it would either plausibly stop working if others
-copied it or could become a business. Open or closed is first decided before any test, so an open study
-cannot be hidden because of how it turned out. A closed study is looked at again when it ends. Either of us may
-publish a failed one if the other has not objected within 14 days of a written proposal.
-[CONTRIBUTING.md](CONTRIBUTING.md#closed-studies) has the full rule.
-
-A closed study still gets a numbered, dated row in the ledger, but the row does not say what the study
-is about. From the start it shows a fingerprint (a SHA-256 hash) of the pass bar and the status
-`registered`. The final status and the number of variants it tries are added when the study ends. If the study
-is opened later, its bar is published and anyone can check that it matches the fingerprint. Until then, you
-can see that the study was counted but you cannot check its result. Closed studies never replace a public
-study the group has promised.
 
 ## Check a result yourself
 
@@ -104,11 +92,31 @@ python -c "from pathlib import Path; from rightbasis.bars import Bars; print(Bar
 
 The study's own README says how to run its code. If you get a different number, please open an issue.
 
-**What the rules cannot prove.** Prices from 2023 on are public, so no code can show that nobody looked
-at them early. The prices of the earlier years are public too, so a test could have been run before its pass
-bar was written. A run that is not saved leaves no mark, and the number of variants is what the person who did
-the study says it is. The code controls what a study is given and records when the held-back years were used.
-The rest depends on us following the rules, with the history of this repo as the evidence.
+## Closed studies
+
+Some studies are closed, which means their content is not published. A study stays closed only
+if a written search did not find the idea published, and it would either plausibly stop working if others
+copied it or could become a business. Open or closed is first decided before any test, so an open study
+cannot be hidden because of how it turned out. A closed study is looked at again when it ends. Either of us may
+publish a failed one if the other has not objected within 14 days of a written proposal.
+[CONTRIBUTING.md](CONTRIBUTING.md#closed-studies) has the full rule.
+
+A closed study still gets a numbered, dated row in the ledger, but the row does not say what the study
+is about. From the start it shows a fingerprint (a SHA-256 hash) of the pass bar and the status
+`registered`. The final status and the number of variants it tries are added when the study ends. If the study
+is opened later, its bar is published and anyone can check that it matches the fingerprint. Until then, you
+can see that the study was counted but you cannot check its result. Closed studies never replace a public
+study the group has promised.
+
+## Where things are
+
+| Place | What it holds |
+|---|---|
+| [`LEDGER.md`](LEDGER.md) | Every study and its status, made from [`ledger.csv`](ledger.csv) |
+| [`bars/`](bars/) | The pass bars, one file each; empty until the first study |
+| [`studies/`](studies/) | One folder per study: code, results and report |
+| [`ideas/`](ideas/) | One-page idea cards |
+| [`lib/rightbasis/`](lib/rightbasis/) | The code that prices ideas, checks bars, guards the held-back years and keeps the ledger, and a small statistics library |
 
 ## Earlier work
 
