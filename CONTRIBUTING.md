@@ -66,7 +66,13 @@ starts with a file name as that file. Type the others into `python`.
 
 ### How a change reaches the main branch
 
-Every change goes through a pull request that the other person approves. Start each one on a new branch:
+Every change goes through a pull request that the other person approves. Since 2027-01-01 GitHub enforces
+this on `main` for both of us: a pull request, one approval from the other person and a passing `pytest`
+check. A commit pushed after the approval needs a new approval. Force pushes and deleting `main` are blocked.
+Anyone can read [the rule](https://github.com/Rightbasis/research/rules). An owner of the organization can
+switch it off, so the pull requests in this repo's history remain the evidence.
+
+Start each one on a new branch:
 
 ```bash
 git fetch --tags origin
