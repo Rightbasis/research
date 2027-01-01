@@ -1,4 +1,5 @@
-<!-- Closed ledger row? Make the title only "ledger <id>", delete everything in this box, and stop here. -->
+<!-- Closed ledger row? Make the title only "ledger <id>", delete everything in this box, and stop here.
+     After the merge, bring README.md, the profile page and the descriptions in line with the ledger. -->
 
 ## What this changes
 
@@ -11,6 +12,8 @@
 
 - [ ] This adds a pass bar, and its ledger row is in this same request.
 - [ ] This adds no pass bar.
+- [ ] If this changes the ledger: right after the merge, the profile page (`profile/README.md` in the repo `.github`)
+      and the descriptions of this repo and of the organization are brought in line with it.
 
 ## With the first study only
 
